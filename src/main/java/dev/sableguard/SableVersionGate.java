@@ -144,6 +144,8 @@ public final class SableVersionGate implements IMixinConfigPlugin {
             return;
         }
 
+        VeilSodiumFluidMixinCancel.apply(this.loadedMods);
+
         for (final Map.Entry<Set<String>, Set<String>> entry : INTEGRATED_FROM.entrySet()) {
             for (final String original : entry.getKey()) {
                 if (this.loadedMods.contains(original)) {

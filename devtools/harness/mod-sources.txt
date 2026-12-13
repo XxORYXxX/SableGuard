@@ -19,3 +19,5 @@
 ../../src/main/java/dev/sableguard/mixin/accessor/HoldingChunkMapAccessor.java
 ../../src/main/java/dev/sableguard/mixin/accessor/SubLevelDataAccessor.java
 ../../src/main/java/dev/sableguard/tools/StorageReadCooldown.java
+../../src/main/java/dev/sableguard/MixinCanceller.java
+../../src/main/java/dev/sableguard/VeilSodiumFluidMixinCancel.java

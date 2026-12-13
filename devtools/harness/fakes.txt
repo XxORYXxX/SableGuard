@@ -111,3 +111,5 @@ src/net/neoforged/neoforgespi/locating/IModFile.java
 test/DuplicateTest.java
 test/LuxTest.java
 src/dev/sableguard/SableGuard.java
+src/org/spongepowered/asm/mixin/extensibility/IMixinConfig.java
+src/org/spongepowered/asm/mixin/transformer/Config.java
