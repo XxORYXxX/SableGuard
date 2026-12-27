@@ -37,7 +37,7 @@ public final class SableVersionGate implements IMixinConfigPlugin {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /** Sable versions whose source the mixins were checked against, injection point by injection point. */
-    public static final Set<String> TESTED_SABLE_VERSIONS = Set.of("2.0.6");
+    public static final Set<String> TESTED_SABLE_VERSIONS = Set.of("2.0.6", "2.0.7");
 
     private static final String PROPERTIES_FILE = "sableguard-mixins.properties";
     private static final String ALLOW_UNTESTED_KEY = "allowUntestedSableVersions";

@@ -35,7 +35,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.UUID;
 
 /**
- * Hooks into Sable 2.0.6's {@link SubLevelHoldingChunkMap}. Only non-exclusive injectors (Inject / WrapOperation)
+ * Hooks into Sable 2.0.6 / 2.0.7's {@link SubLevelHoldingChunkMap}. Only non-exclusive injectors (Inject / WrapOperation)
  * are used, so other mods patching the same class compose with these instead of conflicting.
  */
 @Mixin(SubLevelHoldingChunkMap.class)
@@ -110,7 +110,7 @@ public abstract class SubLevelHoldingChunkMapMixin implements GuardStateHolder {
     /**
      * saveAll() iterates {@code loadedHoldingChunks.values()} while {@code moveAndSaveSubLevel} may insert into it
      * ({@code getOrLoadHoldingChunk(pos, true)}), which throws a ConcurrentModificationException and aborts the save
-     * half-way. Iterate a snapshot instead (same fix as upstream commit 16f4439, not yet released).
+     * half-way. Iterate a snapshot instead (same fix as upstream commit 16f4439, released in Sable 2.0.7; harmless there).
      */
     @WrapOperation(
             method = "saveAll",
@@ -147,7 +147,7 @@ public abstract class SubLevelHoldingChunkMapMixin implements GuardStateHolder {
 
     /**
      * Deleting a sub-level must also forget any held copy of it, or the stale copy can be loaded again later
-     * (same fix as upstream commit 16f4439, not yet released).
+     * (same fix as upstream commit 16f4439, released in Sable 2.0.7; harmless there).
      */
     @Inject(method = "queueDeletion", at = @At("TAIL"))
     private void sableguard$forgetHeldCopy(final ServerSubLevel subLevel, final CallbackInfo ci) {
@@ -197,6 +197,10 @@ public abstract class SubLevelHoldingChunkMapMixin implements GuardStateHolder {
             SableGuard.LOGGER.warn("[SableGuard] Not loading stored copy of sub-level {} from {} {}: the same sub-level is already {}. Run /sableguard scan to clean up stale copies.",
                     uuid, chunkPos, pointer, live ? "loaded in the world" : "held in memory");
             return null;
+        }
+        // Sable 2.0.7 silently skips any sub-level listed here, even if the entry is stale and nothing holds it.
+        if (this.allHoldingSubLevels.remove(uuid) != null) {
+            SableGuard.LOGGER.warn("[SableGuard] Dropped a stale held entry of sub-level {} so its stored copy can load.", uuid);
         }
         return data;
     }

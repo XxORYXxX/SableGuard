@@ -1,6 +1,6 @@
 # SableGuard — guía para Claude Code
 
-Mod NeoForge 1.21.1 que corrige bugs de **Sable 2.0.6** (sub-levels huérfanos, guardado, física) y absorbe los arreglos de otros mods que parchean Sable. Lo uso en mi modpack "Mega Tech Pack" (Prism Launcher, Arch Linux, ~400 mods).
+Mod NeoForge 1.21.1 que corrige bugs de **Sable 2.0.6 y 2.0.7** (sub-levels huérfanos, guardado, física) y absorbe los arreglos de otros mods que parchean Sable. Lo uso en mi modpack "Mega Tech Pack" (Prism Launcher, Arch Linux, ~400 mods).
 
 ## Cómo quiero que trabajes
 
@@ -11,7 +11,7 @@ Mod NeoForge 1.21.1 que corrige bugs de **Sable 2.0.6** (sub-levels huérfanos, 
 ## Estructura
 
 - `src/main/java/dev/sableguard/`
-  - `SableGuard.java`: entrada del mod. `SableVersionGate.java`: plugin de mixins (solo aplica en Sable 2.0.6 y desactiva los duplicados de mods originales instalados). `DuplicateMods.java`: cómo se reconocen los mods que SableGuard reemplaza.
+  - `SableGuard.java`: entrada del mod. `SableVersionGate.java`: plugin de mixins (solo aplica en Sable 2.0.6/2.0.7 y desactiva los duplicados de mods originales instalados). `DuplicateMods.java`: cómo se reconocen los mods que SableGuard reemplaza.
   - `fix/`: `Fix`, `FixRegistry` (config `config/sableguard/fixes.json`) y `Fixes` (todos los arreglos, con id, categoría, origen y opciones).
   - `core/`: resolución de huérfanos y diagnóstico/reparación del storage (lo original de SableGuard).
   - `tools/`: herramientas de admin (rescue, purge, import, backup, manifest, monitor, desactivador de duplicados, proximidad de jugadores...).
@@ -41,7 +41,7 @@ Mod NeoForge 1.21.1 que corrige bugs de **Sable 2.0.6** (sub-levels huérfanos, 
 # una vez: copia los jars del modpack (solo para compilar, no se incluyen en el jar)
 let mods = "~/.local/share/PrismLauncher/instances/Mega Tech Pack/minecraft/mods" | path expand
 mkdir libs
-for j in [sable-neoforge-1.21.1-2.0.6.jar create-1.21.1-6.0.10.jar create-aeronautics-bundled-1.21.1-1.3.2.jar cbc_ballistics-1.3.0a-neoforge-1.21.1.jar] { cp $"($mods)/($j)" libs/ }
+for j in [sable-neoforge-1.21.1-2.0.7.jar create-1.21.1-6.0.10.jar create-aeronautics-bundled-1.21.1-1.3.3.jar cbc_ballistics-1.3.0a-neoforge-1.21.1.jar] { cp $"($mods)/($j)" libs/ }
 ./gradlew build
 ```
 

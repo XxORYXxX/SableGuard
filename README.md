@@ -2,7 +2,7 @@
 
 Mod para **Minecraft 1.21.1 / NeoForge** que corrige los sub-levels **huérfanos** de Sable (siguen en el storage pero nunca vuelven a cargarse: invisibles, no interactuables) y reúne en un solo mod los arreglos de otros mods que parchean Sable, revisados uno por uno contra el código fuente.
 
-Escrito contra **Sable 2.0.6** (`ad8b4d3`), **Create 6.0.10** y **Create Aeronautics / Simulated 1.3.2**. En otra versión de Sable el mod queda **inactivo** a propósito (ver "Seguridad").
+Escrito contra **Sable 2.0.6** (`ad8b4d3`) y revisado para **Sable 2.0.7**, **Create 6.0.10** y **Create Aeronautics / Simulated 1.3.2**. En otra versión de Sable el mod queda **inactivo** a propósito (ver "Seguridad").
 
 ---
 
@@ -139,7 +139,7 @@ sudo pacman -S jdk21-openjdk gradle
 cd sableguard
 mkdir libs
 let mods = "~/ruta/a/tu/instancia/mods" | path expand
-cp $"($mods)/sable-neoforge-1.21.1-2.0.6.jar" libs/
+cp $"($mods)/sable-neoforge-1.21.1-2.0.7.jar" libs/
 cp $"($mods)/create-1.21.1-6.0.10.jar" libs/
 cp $"($mods)/cbc_ballistics-1.3.0a-neoforge-1.21.1.jar" libs/
 ls $mods | where name =~ "(?i)aeronautics|simulated" | each { |f| cp $f.name libs/ }
@@ -147,7 +147,7 @@ gradle wrapper --gradle-version 8.10.2
 ./gradlew build
 ```
 
-El jar queda en `build/libs/sableguard-neoforge-1.21.1-0.3.0.jar`.
+El jar queda en `build/libs/sableguard-neoforge-1.21.1-0.3.1.jar`.
 
 - Sable, Create, Aeronautics y CBC Ballistics se compilan contra **tus** jars; los jar-in-jar que traen dentro se extraen solos. Nada de eso se incluye en el jar final.
 - Scorched Guns, Moonlight y Framework se bajan de Modrinth/CurseMaven solo para compilar (no los tienes en el pack; los arreglos de Scorched Guns quedan `idle`).
@@ -157,7 +157,7 @@ El jar queda en `build/libs/sableguard-neoforge-1.21.1-0.3.0.jar`.
 
 ## Seguridad
 
-- Las mixins solo se aplican con Sable `2.0.6`. En otra versión el mod no hace nada y lo dice en el log y en `/sableguard status`. Para forzarlo: `config/sableguard-mixins.properties` → `allowUntestedSableVersions=true` (solo con backup).
+- Las mixins solo se aplican con Sable `2.0.6` y `2.0.7`. En otra versión el mod no hace nada y lo dice en el log y en `/sableguard status`. Para forzarlo: `config/sableguard-mixins.properties` → `allowUntestedSableVersions=true` (solo con backup).
 - Si tienes instalado **SableCat/FuckSable, Sable Fix Mod o Sable Chunk Guard**, SableGuard desactiva sus propias versiones de esos arreglos para no aplicarlos dos veces. Desde la 0.3.0 los desactiva él mismo (ver arriba). Los mod IDs de SableCat (`sablecat`), FuckSable (`fucksable`), Sable Fix Mod (`sable_fix_mod`), Holding Chunk Fixer (`sablesublevelholdingchunkfix`) y CBC Sable Rangefinder Fix (`cbc_sable_fix`) están verificados; Sable Chunk Guard se reconoce también por el nombre del jar (`sable-chunk-guard-*`) o su nombre visible, porque su ID no es público.
 - Los mixins de mods cuyo código no pude revisar (Create ThreadedTrains, Scorched Guns, Create: The Air Wars, Sable Dynamic Lights, Sable Heavy Blocks) o que cambian a menudo (CarryOn) están en una configuración **no obligatoria**: si ese mod cambió, ese mixin se salta con un error en el log en lugar de impedir que arranque el juego.
 - Todos los borrados (`purge`, `forcepurge`, `rescue purge`) son explícitos; ningún arreglo borra datos por su cuenta.
